@@ -213,6 +213,12 @@ When adding a new command:
 
 ## Build and install
 
+Before merging, run `make ci` on Linux and macOS (stable Rust: formatting,
+library boundary, Clippy and workspace tests). On Linux also run
+`make check-cli-fixtures` with Python 3 in a full clone: it compares committed
+`HEAD` with `4ef6569`, not your working tree. Report failures or unavailable
+hosts; the cargo-dist release workflow does not run these checks.
+
 ```sh
 make build     # release build (LTO, stripped)
 make install   # install to ~/.local/bin
